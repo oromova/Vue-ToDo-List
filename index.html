@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://unpkg.com/vue"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <title>Vue.js Project</title>
+</head>
+<body>
+  <div id="main">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="alert alert-danger text-center" v-if="error">{{errorHandler}}</div>
+          <form class="mt-3">
+            <div class="mb-3">
+              <label for="name" class="form-label">Enter your name</label>
+              <input type="email" class="form-control" id="name" aria-describedby="emailHelp" v-model="name">
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="email" aria-describedby="emailHelp" v-model="email">
+              <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="job" class="form-label">Job</label>
+              <input type="text" class="form-control" id="job" v-model="job">
+            </div>
+            <button type="button" class="btn btn-primary" v-on:click="addUser">Add User</button>
+          </form>
+        </div>
+
+        <div class="col-md-6">
+          <h1>Count of users:{{users.length}}</h1>
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">User_id</th>
+                <th scope="col">Name:</th>
+                <th scope="col">Email:</th>
+                <th scope="col">Job:</th>
+                <th scope="col">Update</th>
+                <th scope="col">Delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="user in reverseUsers">
+                <th scope="row">{{user.id}}</th>
+                <td>{{user.name}}</td>
+                <td>{{user.email}}</td>
+                <td>{{user.job}}</td>
+                <td><button class="btn btn-primary" @click="updateUser(user.id)">Update</button></td>
+                <td><button class="btn btn-danger" v-on:click="deleteUser(user.id)">Delete</button></td>           
+              </tr>
+
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+</html>
